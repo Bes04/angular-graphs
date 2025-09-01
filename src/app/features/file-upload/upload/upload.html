@@ -1,0 +1,59 @@
+<div class="upload-container">
+  <div class="upload-card">
+    <div class="upload-header">
+      <h1>Log-Dateien hochladen</h1>
+      <p>Wählen Sie eine oder mehrere Log-Dateien aus.</p>
+    </div>
+
+    <div class="upload-section">
+      <!-- File Selection -->
+      <div class="file-input-wrapper">
+        <input 
+          type="file" 
+          id="fileInput" 
+          multiple 
+          accept=".log,.txt,.json" 
+          (change)="onFileSelected($event)"
+          class="file-input">
+        <label for="fileInput" class="file-input-label">
+          <div class="file-input-content">
+            <div class="file-icon">📁</div>
+            <div class="file-text">
+              <span class="file-main-text">Dateien auswählen</span>
+              <span class="file-sub-text">oder per Drag & Drop hierher ziehen</span>
+            </div>
+          </div>
+        </label>
+      </div>
+
+      <!-- Selected Files Info -->
+      <div class="selected-files" *ngIf="selectedFiles && selectedFiles.length > 0">
+        <h3>Ausgewählte Dateien</h3>
+        <p>{{ getSelectedFileNames() }}</p>
+      </div>
+
+      <!-- Upload Message -->
+      <div class="upload-message" *ngIf="uploadMessage" 
+           [class.success]="showSuccess" 
+           [class.error]="!showSuccess && !isUploading">
+        {{ uploadMessage }}
+      </div>
+
+      <!-- Upload Button -->
+      <div class="upload-actions">
+        <button 
+          class="upload-btn" 
+          [disabled]="!selectedFiles || selectedFiles.length === 0 || isUploading"
+          (click)="onUpload()">
+          <span *ngIf="!isUploading">Upload starten (Demo)</span>
+          <span *ngIf="isUploading">Wird simuliert...</span>
+        </button>
+      </div>
+
+      <!-- Success Message -->
+      <div class="success-redirect" *ngIf="showSuccess">
+        <p>✅ Upload erfolgreich! Sie werden zur Hauptansicht weitergeleitet...</p>
+      </div>
+    </div>
+  </div>
+</div>

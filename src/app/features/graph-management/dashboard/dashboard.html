@@ -1,0 +1,45 @@
+<div class="dashboard-container">
+  <!-- Header Section -->
+  <header class="dashboard-header">
+    <div class="header-content">
+      <div class="header-left">
+        <h1>Graph Dashboard</h1>
+        <p>Visualisieren Sie Ihre Log-Daten mit benutzerdefinierten Graphen</p>
+      </div>
+      <div class="header-right">
+        <button class="add-graph-btn" (click)="onAddNewGraph()">
+          <span class="btn-icon">+</span>
+          <span class="btn-text">Neuen Graphen hinzufügen</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Section -->
+  <main class="dashboard-main">
+    <!-- Empty State - shown when no graphs exist -->
+    <div class="empty-state" *ngIf="graphs.length === 0">
+      <div class="empty-state-content">
+        <div class="empty-state-icon">📊</div>
+        <h2>Keine Graphen vorhanden</h2>
+        <p>Erstellen Sie Ihren ersten Graphen, um mit der Datenvisualisierung zu beginnen.</p>
+        <button class="empty-state-btn" (click)="onAddNewGraph()">
+          <span class="btn-icon">+</span>
+          <span class="btn-text">Ersten Graphen erstellen</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Graphs Grid - shown when graphs exist -->
+            <app-graph-list 
+          *ngIf="graphs.length > 0"
+          [graphs]="graphs"
+          (graphDeleted)="onGraphDeleted($event)">
+    </app-graph-list>
+  </main>
+
+  <!-- Graph Dialog -->
+  <app-graph-dialog 
+    (graphCreated)="onGraphCreated($event)">
+  </app-graph-dialog>
+</div>

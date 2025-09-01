@@ -1,0 +1,10 @@
+<div class="graph-list-container">
+  <div class="graphs-grid">
+          <app-graph-item 
+        *ngFor="let graph of graphs; trackBy: trackByGraphId"
+        [graph]="graph"
+        (graphDeleted)="onGraphDelete($event)"
+        class="graph-list-item">
+    </app-graph-item>
+  </div>
+</div>

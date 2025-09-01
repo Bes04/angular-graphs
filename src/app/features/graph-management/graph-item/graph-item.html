@@ -1,0 +1,45 @@
+<div class="graph-item-container" 
+     (mouseenter)="showActions = true" 
+     (mouseleave)="showActions = false">
+  
+  <!-- Graph Header -->
+  <div class="graph-header">
+    <div class="graph-info">
+      <div class="graph-type-icon">
+        {{ getGraphTypeIcon(graph.type) }}
+      </div>
+      <div class="graph-details">
+        <h3 class="graph-title">{{ graph.title }}</h3>
+        <p class="graph-type">{{ getGraphTypeLabel(graph.type) }}</p>
+        <p class="graph-description" *ngIf="graph.description">{{ graph.description }}</p>
+      </div>
+    </div>
+    
+    <!-- Actions Menu -->
+    <div class="graph-actions" [class.visible]="showActions">
+      <button class="action-btn delete-btn" (click)="onDelete()" title="Löschen">
+        🗑️
+      </button>
+    </div>
+  </div>
+
+  <!-- Graph Content Area -->
+  <div class="graph-content">
+    <!-- Chart or placeholder -->
+    <div class="graph-visualization" *ngIf="graph.data; else noData">
+      <app-chart 
+        [graphData]="graph.data"
+        [graphType]="graph.type"
+        [height]="180">
+      </app-chart>
+    </div>
+    
+    <ng-template #noData>
+      <div class="graph-placeholder">
+        <p>Keine Daten verfügbar</p>
+      </div>
+    </ng-template>
+  </div>
+
+
+</div>
